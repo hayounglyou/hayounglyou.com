@@ -3,7 +3,10 @@
 # To move a finished show to Passed shows, move it to the top of `past:`.
 # Inline formatting supported: [link text](https://...), *italic*, **bold**
 
-upcoming: []
+upcoming:
+  - lines:
+      - "Solo / Solo — solo piano (*opening set*) with Matt Mitchell (*main performance*) @ Private Brooklyn Warehouse, Dec 6, 2026, 7pm"
+      - "By invitation only — [DM on Instagram](https://instagram.com/hayounglyou_) for address"
 
 past:
   - lines:
