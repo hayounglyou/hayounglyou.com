@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSiteData, getShowsData, renderInline } from '../lib/content';
+
+const site = getSiteData();
+const shows = getShowsData();
+---
+
+<BaseLayout headerTheme="bright">
+  <section class="page-section page-section--first theme-bright home-hero">
+    <div class="section-bg" aria-hidden="true">
+      <img
+        src={site.home.backgroundImage}
+        alt=""
+        style={`object-position: ${site.home.backgroundPosition || '50% 50%'};`}
+        fetchpriority="high"
+      />
+      <div
+        class="section-bg__overlay"
+        style={`opacity: ${site.home.overlayOpacity ?? 0.05};`}
+      >
+      </div>
+    </div>
+
+    <div class="section-inner">
+      <div class="home-content">
+        <h3 class="home-announcement" set:html={renderInline(site.home.announcement)} />
+
+        <div class="shows-group">
+          <h3 class="shows-heading">{site.home.upcomingHeading}</h3>
+          {
+            shows.upcoming.length > 0 && (
+              <ul class="shows-list">
+                {shows.upcoming.map((show) => (
+                  <li class="shows-list__item reveal">
+                    {show.lines.map((line, idx) => (
+                      <>
+                        <span set:html={renderInline(line)} />
+                        {idx < show.lines.length - 1 && <br />}
+                      </>
+                    ))}
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+        </div>
+
+        <div class="shows-group">
+          <h3 class="shows-heading">{site.home.pastHeading}</h3>
+          <ul class="shows-list">
+            {
+              shows.past.map((show) => (
+                <li class="shows-list__item reveal">
+                  {show.lines.map((line, idx) => (
+                    <>
+                      <span set:html={renderInline(line)} />
+                      {idx < show.lines.length - 1 && <br />}
+                    </>
+                  ))}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .home-hero {
+    min-height: 100vh;
+    padding-top: calc(var(--header-height) + clamp(48px, 6vw, 88px));
+    padding-bottom: clamp(64px, 7vw, 112px);
+  }
+
+  .home-content {
+    max-width: 806px;
+    margin: 0 auto;
+  }
+
+  .home-announcement {
+    margin-bottom: clamp(3rem, 5vw, 4.5rem);
+  }
+
+  .shows-group {
+    margin-bottom: clamp(2.75rem, 4.5vw, 4rem);
+  }
+
+  .shows-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .shows-heading {
+    margin-bottom: 1.5rem;
+  }
+
+  .shows-list {
+    margin: 0;
+    padding-left: 1.5rem;
+    list-style-type: disc;
+  }
+
+  .shows-list__item {
+    margin-bottom: 1.1rem;
+    line-height: 1.48;
+  }
+
+  .shows-list__item:last-child {
+    margin-bottom: 0;
+  }
+</style>

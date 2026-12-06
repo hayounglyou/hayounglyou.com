@@ -1,0 +1,294 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAlbumsData, renderInline, type AlbumItem } from '../../lib/content';
+
+export function getStaticPaths() {
+  const albums = getAlbumsData();
+  return albums.items.map((album, index) => ({
+    params: { slug: album.slug },
+    props: {
+      album,
+      prev: index > 0 ? albums.items[index - 1] : null,
+      next: index < albums.items.length - 1 ? albums.items[index + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  album: AlbumItem;
+  prev: AlbumItem | null;
+  next: AlbumItem | null;
+}
+
+const { album, prev, next } = Astro.props;
+---
+
+<BaseLayout
+  title={album.title}
+  description={album.metaDescription || `${album.title} by Hayoung Lyou`}
+  headerTheme={album.theme}
+>
+  <section class={`page-section page-section--first theme-${album.theme} album-detail`}>
+    {
+      album.backgroundImage && (
+        <div class="section-bg" aria-hidden="true">
+          <img
+            src={album.backgroundImage}
+            alt=""
+            style={`object-position: ${album.backgroundPosition || '50% 50%'};`}
+            fetchpriority="high"
+          />
+          <div
+            class="section-bg__overlay"
+            style={`opacity: ${album.overlayOpacity ?? 0.41};`}
+          />
+        </div>
+      )
+    }
+
+    <div class="section-inner">
+      {
+        album.layout === 'two-column' ? (
+          <div class="album-two-col">
+            <div class="album-two-col__text">
+              <p class="album-kicker">{album.displayTitle}</p>
+
+              {album.personnel && album.personnel.length > 0 && (
+                <p class="album-personnel">
+                  {album.personnel.map((line, i) => (
+                    <>
+                      {line}
+                      {i < album.personnel!.length - 1 && <br />}
+                    </>
+                  ))}
+                </p>
+              )}
+
+              {album.linerNotesHeading && (
+                <p class="album-liner-heading">{album.linerNotesHeading}</p>
+              )}
+
+              {album.linerNotes && (
+                <div class="album-liner-notes">
+                  {album.linerNotes.map((para) => (
+                    <p>{para}</p>
+                  ))}
+                </div>
+              )}
+
+              {album.linerNotesSignature && (
+                <div class="album-signature">
+                  {album.linerNotesSignature.map((line) => (
+                    <p>{line}</p>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div class="album-two-col__media">
+              {album.bandcampEmbed && (
+                <iframe
+                  class="bandcamp-frame"
+                  src={album.bandcampEmbed.src}
+                  title={album.bandcampEmbed.title}
+                  style={`border: 0; width: ${album.bandcampEmbed.width || '350px'}; height: ${album.bandcampEmbed.height}px; max-width: 100%;`}
+                  loading="lazy"
+                  seamless
+                />
+              )}
+
+              {album.orcdEmbed && (
+                <div class="stream-card">
+                  <p class="stream-card__label">Available on all streaming platforms</p>
+                  <a
+                    href={album.orcdEmbed.fallbackUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="stream-card__link"
+                  >
+                    {album.orcdEmbed.fallbackLabel} &rarr;
+                  </a>
+                </div>
+              )}
+            </div>
+          </div>
+        ) : (
+          <div class="album-hero-dark">
+            <p class="album-kicker">{album.displayTitle}</p>
+
+            {album.listenLine && (
+              <h4
+                class="album-listen-line"
+                set:html={renderInline(album.listenLine)}
+              />
+            )}
+
+            {album.bandcampEmbed && (
+              <div class="album-bandcamp-compact">
+                <iframe
+                  src={album.bandcampEmbed.src}
+                  title={album.bandcampEmbed.title}
+                  style={`border: 0; width: 100%; height: ${album.bandcampEmbed.height}px;`}
+                  loading="lazy"
+                  seamless
+                />
+              </div>
+            )}
+
+            {album.credits && (
+              <div class="album-credits">
+                {album.credits.map((line) =>
+                  line === '' ? (
+                    <div class="credit-gap" aria-hidden="true" />
+                  ) : (
+                    <p set:html={renderInline(line)} />
+                  )
+                )}
+              </div>
+            )}
+          </div>
+        )
+      }
+    </div>
+
+    <nav class="item-pagination" aria-label="Album pagination">
+      {
+        prev && (
+          <a
+            href={`/music/${prev.slug}`}
+            class="item-pagination__link item-pagination__link--prev"
+            aria-label={`Previous album: ${prev.title}`}
+            title={prev.title}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </a>
+        )
+      }
+      {
+        next && (
+          <a
+            href={`/music/${next.slug}`}
+            class="item-pagination__link item-pagination__link--next"
+            aria-label={`Next album: ${next.title}`}
+            title={next.title}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </a>
+        )
+      }
+    </nav>
+  </section>
+</BaseLayout>
+
+<style>
+  .album-detail {
+    padding-top: calc(var(--header-height) + clamp(36px, 4vw, 60px));
+    min-height: 75vh;
+  }
+
+  .album-kicker {
+    font-size: var(--large-text-size);
+    margin-bottom: 1.5rem;
+  }
+
+  /* Two-column layout (The Myth of Katabasis) */
+  .album-two-col {
+    display: grid;
+    grid-template-columns: minmax(0, 570px) minmax(280px, 350px);
+    justify-content: center;
+    gap: clamp(32px, 6vw, 120px);
+    align-items: start;
+    padding-bottom: 24px;
+  }
+
+  .album-personnel {
+    margin-bottom: 1.5rem;
+    line-height: 1.55;
+  }
+
+  .album-liner-heading {
+    margin-bottom: 1.25rem;
+  }
+
+  .album-liner-notes p {
+    text-align: justify;
+    margin-bottom: 1.25rem;
+    line-height: 1.55;
+  }
+
+  .album-signature {
+    margin-top: 1.75rem;
+  }
+
+  .album-signature p {
+    margin-bottom: 0.35rem;
+  }
+
+  .album-two-col__media {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .stream-card {
+    width: 100%;
+    max-width: 350px;
+    padding: 20px 22px;
+    border: 1px solid rgba(0, 0, 0, 0.16);
+    background: rgba(0, 0, 0, 0.03);
+  }
+
+  .stream-card__label {
+    font-size: 0.92rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.78;
+  }
+
+  .stream-card__link {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  /* Hero-dark layout (Metamorphosis) */
+  .album-hero-dark {
+    padding-left: clamp(0px, 4vw, 58px);
+    max-width: 820px;
+    padding-bottom: 48px;
+  }
+
+  .album-listen-line {
+    margin-bottom: 2.25rem;
+  }
+
+  .album-bandcamp-compact {
+    max-width: 570px;
+    margin-bottom: 2.5rem;
+  }
+
+  .album-credits p {
+    margin-bottom: 0.25rem;
+    line-height: 1.5;
+  }
+
+  .credit-gap {
+    height: 1rem;
+  }
+
+  @media (max-width: 960px) {
+    .album-two-col {
+      grid-template-columns: 1fr;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .album-two-col__media {
+      align-items: center;
+      width: 100%;
+    }
+  }
+</style>

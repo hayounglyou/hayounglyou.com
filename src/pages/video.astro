@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getVideosData, renderInline } from '../lib/content';
+
+const videosData = getVideosData();
+---
+
+<BaseLayout
+  title={videosData.pageTitle}
+  description={videosData.metaDescription}
+  headerTheme="black"
+>
+  <section class="page-section page-section--first theme-black video-intro">
+    <div class="section-inner">
+      <p class="video-intro__text" set:html={renderInline(videosData.intro)} />
+    </div>
+  </section>
+
+  {
+    videosData.sections.map((section, idx) => {
+      const theme = section.theme || (idx % 2 === 0 ? 'black' : 'dark');
+      return (
+        <section class={`page-section theme-${theme} video-band`}>
+          <div class="section-inner">
+            <div class="video-band__inner">
+              {section.heading && (
+                <h3 class="video-band__heading reveal">{section.heading}</h3>
+              )}
+              {section.subtitle && (
+                <p class="video-band__subtitle reveal">{section.subtitle}</p>
+              )}
+
+              <div class="video-grid">
+                {section.videos.map((v) => {
+                  const id = typeof v === 'string' ? v : v.id;
+                  const title =
+                    typeof v === 'string'
+                      ? 'Hayoung Lyou live performance video'
+                      : v.title || 'Hayoung Lyou live performance video';
+                  return (
+                    <div class="video-frame reveal">
+                      <iframe
+                        src={`https://www.youtube.com/embed/${id}`}
+                        title={title}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen
+                        loading="lazy"
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    })
+  }
+</BaseLayout>
+
+<style>
+  .video-intro {
+    padding-top: calc(var(--header-height) + 16px);
+    padding-bottom: 36px;
+  }
+
+  .video-intro__text {
+    margin: 0;
+  }
+
+  .video-band {
+    padding-top: clamp(48px, 5vw, 76px);
+    padding-bottom: clamp(56px, 6vw, 88px);
+  }
+
+  .video-band__inner {
+    max-width: 1266px;
+    margin: 0 auto;
+  }
+
+  .video-band__heading {
+    margin-bottom: 0.75rem;
+  }
+
+  .video-band__subtitle {
+    margin-bottom: 2.25rem;
+  }
+
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(24px, 5vw, 80px);
+    row-gap: clamp(24px, 3.5vw, 48px);
+  }
+
+  .video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #111111;
+    overflow: hidden;
+  }
+
+  .video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  @media (max-width: 767px) {
+    .video-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,133 @@
+# Homepage Shows List
+# To add an upcoming show, add a new item under `upcoming:`.
+# To move a finished show to Passed shows, move it to the top of `past:`.
+# Inline formatting supported: [link text](https://...), *italic*, **bold**
+
+upcoming: []
+
+past:
+  - lines:
+      - "Sip and Swing @ Atolye Venue and Bar, Mar 7, 2026"
+      - "with Lauren Lee (*voice*), Yuma Uesaka (*tenor*), Shawn Lovato (*bass*), Colin Hinton (*drums*)"
+
+  - lines:
+      - "Elijah Shiffer’s Dada Bebop @ Prospect Series, NY, Jan 30, 2026"
+      - "with Seajun Kwon (*bass*), James Paul Nadien (*drums*)"
+
+  - lines:
+      - "Steve Perry’s Group @ Fiction Bar, Brooklyn, Nov 30, 2025"
+
+  - lines:
+      - "Elijah Shiffer’s Dada Bebop @ Avant Garde A Clue, Rochester, NY, Oct 24, 2025"
+      - "with Colson Jimenez (*bass*), James Paul Nadien (*drums*)"
+
+  - lines:
+      - "Elijah Shiffer’s Dada Bebop @ Francis Kite Club, NYC, Oct 8, 2025"
+      - "with Colson Jimenez (*bass*), James Paul Nadien (*drums*)"
+
+  - lines:
+      - "Hayoung Lyou Trio double bill with Alex Hitchcock Group @ Nublu, NYC, Sep 28, 2025"
+      - "with Alec Goldfarb (*guitar*), Walter Stinson (*bass*), Steven Crammer (*drums*)"
+
+  - lines:
+      - "Hayoung Lyou Trio @ Cafe Minor Swing, Sep 26, 2025"
+      - "유하영 트리오 @ 마이너스윙, 9/26, 2025"
+      - "베이스 권세준, 드럼 김태현"
+
+  - lines:
+      - "Hayoung Lyou Trio @ SoundDog (Seoul), Sep 25, 2025 [[video](https://www.youtube.com/live/N_Ox-qtJCn4)]"
+      - "유하영 트리오 @ 사운드독, 9/25, 2025 [[영상](https://www.youtube.com/live/N_Ox-qtJCn4?si=Sh3XUD4IfPkJti4W)]"
+      - "베이스 권세준, 드럼 송준영"
+
+  - lines:
+      - "Invited Lecture <A Guide To Contemporary Jazz and Artistry> @ KAIST (Daejeon), Sep 22, 2025"
+      - "다빈치 프로그램 초청강연 <현대재즈와 예술성 이해> @ 카이스트 (대전), 9/22, 2025"
+
+  - lines:
+      - "Free Improvisation @ Banjul Studio (Seoul), Sep 19, 2025 [[video](https://youtu.be/NE_YrzCi0qk?si=j384qs7T0XmqxDQl)]"
+      - "시선—우리들의 음악적 교차점 @반쥴 스튜디오 피아노 김은영, 유하영/ 베이스 권세준, 보컬 정원미, 피아노 유하영 Sep 19, 2025 [[영상](https://youtu.be/NE_YrzCi0qk?si=FS0jsAU2VuWHeWrm)]"
+
+  - lines:
+      - "Ben Young Trio with Quinton Cain (*drums*) @ Funny Bar, NYC, Aug 30, 2025"
+
+  - lines:
+      - "Team Players BIG LEAGUE by Brad Linde (and composers—Aaron Quinn, Billy Wolfe, Deric Dickens) @ IBeam, Brooklyn, Aug, 13, 2025"
+
+  - lines:
+      - "Kevin Sun Duo @WNYC, Aug, 2, 2025"
+
+  - lines:
+      - "Nick Rosario Quartet @ Young Ethel’s, Brooklyn, July 20, 2025"
+
+  - lines:
+      - "Hayoung Lyou Quartet @ CloseUp NYC, June 22, 2025"
+      - "with Alec Goldfarb (*guitar*), Chris Tordini (*bass*), Steven Crammer (*drums*)"
+
+  - lines:
+      - "Hayoung Lyou Trio @ SoundDog (Seoul), Apr 26, 2025 [[video](https://www.youtube.com/watch?v=91JDlGBZDkw&t=5416s)]"
+      - "유하영 트리오 @ 사운드독 (서울), 4/26, 2025 [[영상](https://www.youtube.com/watch?v=91JDlGBZDkw&t=5416s)]"
+      - "베이스 브루스 강, 드럼 김태현."
+
+  - lines:
+      - "Hayoung Lyou Trio, Album Release show @ KindSeoul (Seoul), Apr 25, 2025"
+      - "유하영 트리오 @ 카인드서울, 4/25, 2025"
+      - "베이스 브루스 강, 드럼 김태현."
+
+  - lines:
+      - "Hayoung Lyou Trio @ SoundDog (Seoul), Apr 13, 2025 [[video](https://www.youtube.com/watch?v=5suZEzAmpDA)]"
+      - "유하영 트리오 @ 사운드독 (서울), 4/13, 2025 [[영상](https://www.youtube.com/watch?v=5suZEzAmpDA)]"
+      - "베이스 브루스 강, 드럼 서수진."
+
+  - lines:
+      - "Invited Lecture @ Seoul National University, Apr 18, 2025"
+      - "초청 강연 @ 서울대학교 <재즈입문>, 4/18, 2025"
+
+  - lines:
+      - "Workshop @ KAIST (Daejeon), Apr 15, 2025"
+      - "Invited solo jazz piano performance and Q&A on making “The Myth of Katabasis”"
+      - "재즈 워크샵 @ 카이스트 (대전), 4/15, 2025 [[영상](https://youtu.be/8km7sxHkvCQ)]"
+      - "<카타바시스의 신화>에 수록된 솔로 피아노 곡 Descent I, II, III 연주"
+      - "<카타바시스의 신화> 앨범 제작 관련 질의응답"
+
+  - lines:
+      - "Invited Performance at University of Colorado Boulder, Mar 2025 [[video](https://www.youtube.com/watch?v=EIOh_T67yfI)]."
+      - "with Seajun Kwon and Zackery Howarth."
+      - "콜로라도 볼더 대학교 <재즈의 역사> 수업 초청 공연 [[영상](https://www.youtube.com/watch?v=EIOh_T67yfI)]"
+
+  - lines:
+      - "Hayoung Lyou Trio @ [Mercury Cafe (Denver)](https://maps.app.goo.gl/FDDSTtzuYhBcj5zr9), Mar 11, 2025 [[video](https://youtu.be/VHyiO_80zYs)]"
+      - "with Seajun Kwon (*bass*) and Zackery Howarth (*drums*)"
+      - "유하영 트리오 @ 콜로라도 덴버 - 머큐리카페 [[영상](https://youtu.be/VHyiO_80zYs)]"
+
+  - lines:
+      - "Hayoung Lyou Quartet @ [The Jazz Gallery](https://maps.app.goo.gl/88m4BSLBRNXLgCUb6), Feb 26, 2025 — Sold Out! [[video](https://www.youtube.com/watch?v=EbqF0hKqtNM&list=PL5fhhkngcGNUc7cSKqySVOpdVWq_A8JPq)]"
+      - "with Alec Goldfarb (*guitar*), Seajun Kwon (*bass*), Steven Crammer (*drums*)"
+      - "유하영 퀄텟 @ 뉴욕 재즈갤러리 [[영상](https://www.youtube.com/playlist?list=PL5fhhkngcGNUc7cSKqySVOpdVWq_A8JPq)]"
+
+  - lines:
+      - "Nick Rosario Album Release Show @ middleground.OOO, 12/7/2024 5pm"
+      - "with Nick Rosario - trombone and compositions, Isaac Levien - bass, John Ling - drums"
+
+  - lines:
+      - "Elijah Shiffer DADA Bebop @ WKCR, Columbia Univ, 12/06/2024"
+      - "with Elijah Shiffer - alto sax, Colson Jimenez - bass, James Paul Nadien - drums"
+
+  - lines:
+      - "“Alone Not Lonely” part of series of solo performances @ IBeam, 12/13/2024 [[video](https://www.youtube.com/watch?v=M05nrAjXRiA)]"
+      - "sharing bills with Yoonsun Choi, Hannah Marks and Pauline Roberts"
+      - "피아노 솔로공연 - Descent Suite (I, II, III) - 뉴욕 IBeam [[영상](https://youtu.be/M05nrAjXRiA)]"
+
+  - lines:
+      - "Endectomorph music festival [[video](https://www.youtube.com/watch?v=PIIUffuJcro&list=PL5fhhkngcGNVymjQLn9BFjI6lSodnE2aV)]"
+      - "Hayoung Lyou Trio @ [The Jazz Gallery, 9/6/2024](https://jazzgallery.org/calendar/endectomorph-music-festival-sep06-2024)"
+      - "with Thomas Morgan (bass), Steven Crammer (drums)"
+      - "뉴욕 재즈갤러리 - 엔덱토모프 페스티벌. 유하영 트리오, 2024년 9월 [[영상](https://www.youtube.com/watch?v=PIIUffuJcro&list=PL5fhhkngcGNVymjQLn9BFjI6lSodnE2aV)]"
+
+  - lines:
+      - "Album release show [video: [set 1](https://www.youtube.com/watch?v=BEZckFgVHGU&t=8s), [set 2](https://www.youtube.com/watch?v=pF4qjP8Jrsc)]"
+      - "Hayoung Lyou Trio @ [Bar Bayeux, 10/25/2024](https://jazzgeneration.org/calendar)"
+      - "with Adam Olszewski - bass, Steven Crammer - drums"
+
+  - lines:
+      - "Elijah Shiffer DADA Bebop @ [IBeam, 10/20/2024](https://www.ibeambrooklyn.com/home/2024/10/20/the-instrumental-underground)"
+      - "with Elijah Shiffer - alto sax, Colson Jimenez - bass, James Paul Nadien - drums"

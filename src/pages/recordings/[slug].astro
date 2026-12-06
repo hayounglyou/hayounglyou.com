@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getRecordingsData, renderInline, type RecordingItem } from '../../lib/content';
+
+export function getStaticPaths() {
+  const recordings = getRecordingsData();
+  return recordings.items.map((rec, index) => ({
+    params: { slug: rec.slug },
+    props: {
+      rec,
+      prev: index > 0 ? recordings.items[index - 1] : null,
+      next: index < recordings.items.length - 1 ? recordings.items[index + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  rec: RecordingItem;
+  prev: RecordingItem | null;
+  next: RecordingItem | null;
+}
+
+const { rec, prev, next } = Astro.props;
+---
+
+<BaseLayout
+  title={rec.title}
+  description={`${rec.title} featuring pianist Hayoung Lyou.`}
+  headerTheme="dark-bold"
+>
+  <section class="page-section page-section--first theme-dark-bold recording-detail">
+    <div class="section-inner">
+      <div class="recording-content">
+        <p class:list={['recording-title', { 'recording-title--large': rec.largeTitle }]}>
+          {rec.displayTitle}
+        </p>
+
+        {rec.quote && <p class="recording-quote" set:html={renderInline(rec.quote)} />}
+
+        {rec.note && <p class="recording-note" set:html={renderInline(rec.note)} />}
+
+        <p class="recording-listen" set:html={renderInline(rec.listenLine)} />
+
+        {
+          rec.bandcampEmbed && (
+            <div class="recording-bandcamp">
+              <iframe
+                src={rec.bandcampEmbed.src}
+                title={rec.bandcampEmbed.title}
+                style={`border: 0; width: 100%; height: ${rec.bandcampEmbed.height}px;`}
+                loading="lazy"
+                seamless
+              />
+            </div>
+          )
+        }
+
+        <div class:list={['recording-credits', { 'recording-credits--quoted': rec.creditsStyle === 'blockquote' }]}>
+          {
+            rec.credits.map((line) =>
+              line === '' ? (
+                <div class="credit-gap" aria-hidden="true" />
+              ) : (
+                <p set:html={renderInline(line)} />
+              )
+            )
+          }
+        </div>
+      </div>
+    </div>
+
+    <nav class="item-pagination" aria-label="Recording pagination">
+      {
+        prev && (
+          <a
+            href={`/recordings/${prev.slug}`}
+            class="item-pagination__link item-pagination__link--prev"
+            aria-label={`Previous recording: ${prev.title}`}
+            title={prev.title}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </a>
+        )
+      }
+      {
+        next && (
+          <a
+            href={`/recordings/${next.slug}`}
+            class="item-pagination__link item-pagination__link--next"
+            aria-label={`Next recording: ${next.title}`}
+            title={next.title}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </a>
+        )
+      }
+    </nav>
+  </section>
+</BaseLayout>
+
+<style>
+  .recording-detail {
+    padding-top: calc(var(--header-height) + clamp(40px, 5vw, 68px));
+    min-height: 70vh;
+  }
+
+  .recording-content {
+    max-width: 1034px;
+    margin: 0 auto;
+    padding-bottom: 32px;
+  }
+
+  .recording-title {
+    margin-bottom: 1.25rem;
+  }
+
+  .recording-title--large {
+    font-size: var(--large-text-size);
+  }
+
+  .recording-quote,
+  .recording-note,
+  .recording-listen {
+    margin-bottom: 1.25rem;
+  }
+
+  .recording-bandcamp {
+    margin: 1.75rem 0 2.25rem;
+  }
+
+  .recording-credits {
+    margin-top: 1.75rem;
+  }
+
+  .recording-credits--quoted {
+    padding-left: 0;
+  }
+
+  .recording-credits p {
+    margin-bottom: 0.25rem;
+    line-height: 1.5;
+  }
+
+  .credit-gap {
+    height: 1rem;
+  }
+</style>

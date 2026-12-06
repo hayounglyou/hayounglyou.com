@@ -1,0 +1,53 @@
+pageTitle: video
+metaDescription: "Live performance videos and studio recordings by jazz pianist Hayoung Lyou."
+intro: "[My YouTube channel](https://www.youtube.com/@hayounglyou_) has more videos of my live recordings."
+
+sections:
+  - theme: black
+    heading: "Hayoung Lyou Quartet at The Jazz Gallery, 2025/02"
+    subtitle: "Hayoung Lyou (Piano), Seajun Kwon (Bass), Alec Goldfarb (Guitar), Steven Crammer (Drums)"
+    videos:
+      - id: MwyaOoKS3qs
+        title: Hayoung Lyou Quartet at The Jazz Gallery (1)
+      - id: EbqF0hKqtNM
+        title: Hayoung Lyou Quartet at The Jazz Gallery (2)
+      - id: -6GrxKKP00Q
+        title: Hayoung Lyou Quartet at The Jazz Gallery (3)
+      - id: Sx-LoVMOkb8
+        title: Hayoung Lyou Quartet at The Jazz Gallery (4)
+
+  - theme: dark
+    heading: "The Endectomorph Music Festival at The Jazz Gallery, 2024/09/06"
+    subtitle: "Hayoung Lyou (Piano), Thomas Morgan (Bass), Steven Crammer (Drums)"
+    videos:
+      - id: PIIUffuJcro
+        title: Endectomorph Music Festival at The Jazz Gallery (1)
+      - id: UHLjUKxe7Po
+        title: Endectomorph Music Festival at The Jazz Gallery (2)
+      - id: SPtKjxYa8oU
+        title: Endectomorph Music Festival at The Jazz Gallery (3)
+      - id: eH84Ot082aI
+        title: Endectomorph Music Festival at The Jazz Gallery (4)
+
+  - theme: black
+    videos:
+      - id: M05nrAjXRiA
+        title: Solo piano performance at IBeam
+
+  - theme: dark
+    videos:
+      - id: WzdNKowlq6s
+        title: Live performance video (1)
+      - id: uy0E92sl0Z8
+        title: Live performance video (2)
+      - id: 4rxS7PJpfxc
+        title: Live performance video (3)
+
+  - theme: black
+    heading: "Album Recording at Oktaven Studio, NY. 2024/01"
+    subtitle: "Hayoung Lyou (Piano), Thomas Morgan (Bass), Steven Crammer (Drums)"
+    videos:
+      - id: SID-9oTDGA4
+        title: Album Recording at Oktaven Studio (1)
+      - id: dyytJmZclOE
+        title: Album Recording at Oktaven Studio (2)

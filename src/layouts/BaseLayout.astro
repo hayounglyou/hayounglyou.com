@@ -1,0 +1,80 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getSiteData, type SectionTheme } from '../lib/content';
+
+interface Props {
+  title?: string;
+  description?: string;
+  headerTheme?: SectionTheme;
+}
+
+const site = getSiteData();
+const { title, description, headerTheme = 'black' } = Astro.props;
+
+const fullTitle = title ? `${title} — ${site.title}` : site.title;
+const metaDesc = description || site.description;
+const canonicalUrl = new URL(Astro.url.pathname, site.url).toString();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={metaDesc} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+    <meta property="og:site_name" content={site.title} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={metaDesc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={new URL(site.logo.src, site.url).toString()} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={metaDesc} />
+  </head>
+  <body class={`theme-${headerTheme}`}>
+    <Header theme={headerTheme} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      const els = document.querySelectorAll('.reveal');
+      if (
+        'IntersectionObserver' in window &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        els.length > 0
+      ) {
+        const vh = window.innerHeight;
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.remove('reveal-pending');
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px 40px 0px', threshold: 0.01 }
+        );
+        for (const el of els) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top >= vh) {
+            el.classList.add('reveal-pending');
+            io.observe(el);
+          } else {
+            el.classList.add('is-visible');
+          }
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+title: Hayoung Lyou
+description: "Hayoung Lyou: NYC Jazz Composer & Pianist. Discography features original compositions that blend traditional jazz with classical influences, free jazz, and avant-garde elements."
+url: https://hayounglyou.com
+
+logo:
+  src: /images/logo.png
+  alt: Hayoung Lyou
+
+nav:
+  - label: my albums
+    href: /music
+    matchPrefix: /music
+  - label: video
+    href: /video
+    matchPrefix: /video
+  - label: recordings
+    href: /recordings
+    matchPrefix: /recordings
+  - label: press
+    href: /press
+    matchPrefix: /press
+
+home:
+  backgroundImage: /images/bg-foliage.jpg
+  backgroundPosition: 50% 50%
+  overlayOpacity: 0.05
+  announcement: 'My second album, “*The Myth of Katabasis*” (2024) is [available online](https://orcd.co/streamthemythofkatabasis).'
+  upcomingHeading: Upcoming Shows
+  pastHeading: Passed shows
+
+footer:
+  backgroundImage: /images/bg-foliage.jpg
+  backgroundPosition: 51.2% 3.2%
+  overlayOpacity: 0.05
+  socials:
+    - label: Instagram
+      icon: instagram
+      url: https://instagram.com/hayounglyou_
+    - label: Bandcamp
+      icon: bandcamp
+      url: https://hayounglyou.bandcamp.com/
+    - label: YouTube
+      icon: youtube
+      url: https://www.youtube.com/channel/UClJMYWgJCVPbpJtTzO42e3g
+    - label: Spotify
+      icon: spotify
+      url: https://open.spotify.com/artist/43mLCK3bboWQwl8gvPwRWh?si=p8kxStoLT-aBIRgWYxv-DQ
+    - label: Apple Music
+      icon: apple
+      url: https://music.apple.com/us/artist/hayoung-lyou/1510138134
+    - label: Facebook
+      icon: facebook
+      url: https://www.facebook.com/hayoung.lyou
+    - label: Email Hayoung Lyou
+      icon: email
+      url: mailto:hayounglyou@gmail.com

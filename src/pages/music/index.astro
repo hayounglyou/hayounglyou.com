@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAlbumsData } from '../../lib/content';
+
+const albums = getAlbumsData();
+---
+
+<BaseLayout
+  title={albums.pageTitle}
+  description={albums.metaDescription}
+  headerTheme="black"
+>
+  <section class="page-section theme-black portfolio-section">
+    <div class="section-inner">
+      <div class="portfolio-grid">
+        {
+          albums.items.map((album) => (
+            <a href={`/music/${album.slug}`} class="portfolio-card reveal">
+              <img
+                src={album.cover}
+                alt={album.title}
+                style={`object-position: ${album.coverPosition || '50% 50%'};`}
+                loading="eager"
+              />
+              <div class="portfolio-card__overlay">
+                <h3 class="portfolio-card__title">{album.title}</h3>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

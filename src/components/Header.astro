@@ -1,0 +1,108 @@
+---
+import { getSiteData, type SectionTheme } from '../lib/content';
+
+interface Props {
+  theme: SectionTheme;
+}
+
+const { theme } = Astro.props;
+const site = getSiteData();
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+function isActive(href: string, matchPrefix?: string): boolean {
+  const cleanHref = href.replace(/\/$/, '') || '/';
+  if (pathname === cleanHref) return true;
+  if (matchPrefix && pathname.startsWith(matchPrefix + '/')) return true;
+  return false;
+}
+---
+
+<header class={`site-header theme-${theme}`}>
+  <div class="site-header__inner">
+    <nav class="site-nav" aria-label="Main navigation">
+      {
+        site.nav.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'site-nav__link',
+              { 'site-nav__link--active': isActive(item.href, item.matchPrefix) },
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a href="/" class="site-logo" aria-label={`${site.title} — Home`}>
+      <img src={site.logo.src} alt={site.logo.alt} width="215" height="50" />
+    </a>
+
+    <div class="header-right-slot">
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        id="mobile-menu-open"
+      >
+        <span class="mobile-menu-btn__bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div
+  id="mobile-drawer"
+  class={`mobile-drawer theme-${theme}`}
+  aria-hidden="true"
+  role="dialog"
+  aria-label="Mobile navigation"
+>
+  <button
+    type="button"
+    class="mobile-drawer__close"
+    aria-label="Close menu"
+    id="mobile-menu-close"
+  >
+    &times;
+  </button>
+  {
+    site.nav.map((item) => (
+      <a
+        href={item.href}
+        class:list={[
+          'mobile-drawer__link',
+          { 'mobile-drawer__link--active': isActive(item.href, item.matchPrefix) },
+        ]}
+      >
+        {item.label}
+      </a>
+    ))
+  }
+</div>
+
+<script>
+  const openBtn = document.getElementById('mobile-menu-open');
+  const closeBtn = document.getElementById('mobile-menu-close');
+  const drawer = document.getElementById('mobile-drawer');
+
+  function setDrawer(open: boolean) {
+    if (!drawer || !openBtn) return;
+    drawer.classList.toggle('is-open', open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    openBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  openBtn?.addEventListener('click', () => setDrawer(true));
+  closeBtn?.addEventListener('click', () => setDrawer(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setDrawer(false);
+  });
+</script>

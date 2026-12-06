@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getRecordingsData } from '../../lib/content';
+
+const recordings = getRecordingsData();
+---
+
+<BaseLayout
+  title={recordings.pageTitle}
+  description={recordings.metaDescription}
+  headerTheme="black"
+>
+  <section class="page-section theme-black portfolio-section">
+    <div class="section-inner">
+      <div class="portfolio-grid">
+        {
+          recordings.items.map((rec) => (
+            <a href={`/recordings/${rec.slug}`} class="portfolio-card reveal">
+              <img
+                src={rec.cover}
+                alt={rec.title}
+                style={`object-position: ${rec.coverPosition || '50% 50%'};`}
+                loading="lazy"
+              />
+              <div class="portfolio-card__overlay">
+                <h3 class="portfolio-card__title">{rec.title}</h3>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

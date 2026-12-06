@@ -1,0 +1,159 @@
+pageTitle: recordings
+metaDescription: "Selected collaborative and sideman recordings featuring pianist Hayoung Lyou."
+
+items:
+  - slug: riverside-express
+    title: Riverside Express - Nick Rosario, 2024
+    displayTitle: Riverside Express - Nick Rosario, 2024
+    largeTitle: true
+    cover: /images/recordings/riverside-express.jpg
+    coverPosition: 50% 50%
+    note: "Find this music becoming a good friend to you, just as playing with the band has been for me"
+    listenLine: "[Listen on Bandcamp](https://nickrosario.bandcamp.com/track/riverside-express), [Spotify](https://open.spotify.com/album/5c6ltabVMBn387SUZa4d9r?si=w4y7utuCSyOwZux1G8Io0w), [Apple Music](https://music.apple.com/us/album/riverside-express-single/1747606859)."
+    bandcampEmbed:
+      src: https://bandcamp.com/EmbeddedPlayer/track=3261693917/size=large/bgcol=111111/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/
+      height: 120
+      title: Riverside Express by Nick Rosario on Bandcamp
+    creditsStyle: plain
+    credits:
+      - "released June 21, 2024"
+      - "Nick Rosario - Trombone"
+      - "Hayoung Lyou - Piano"
+      - "Isaac Levien - Bass"
+      - "John Ling - Drums"
+      - ""
+      - "Recorded at Jay Bird Recording Studio, Dec. 1, 2023"
+      - "Engineered by Andres Abernante"
+      - "Mixed and Mastered by David Darlington"
+      - ""
+      - "Artwork by Cristian Sanchez"
+
+  - slug: dada-bebop
+    title: Dada Bebop - Elijah Shiffer, 2024
+    displayTitle: Dada Bebop, 2024
+    largeTitle: true
+    cover: /images/recordings/dada-bebop.jpg
+    coverPosition: 50% 50%
+    quote: "*“Dada bebop is what is bebop to jazz, to bebop” — Elijah Shiffer*"
+    note: "I’ve enjoyed this reserved unpredictability of playing in the Dada Bebop band since 2022 Dec."
+    listenLine: "[Listen on Bandcamp](https://elijahshiffer.bandcamp.com/album/dada-bebop), [Spotify](https://open.spotify.com/album/1GT5fcmFkXPu6SxO6IMP4w?si=XvHWJJqMSbi3sNqzJpzXGQ), [Apple Music](https://music.apple.com/us/album/dada-bebop/1753079630)."
+    creditsStyle: blockquote
+    credits:
+      - "released June 20, 2024"
+      - ""
+      - "- Elijah Shiffer, alto sax (tenor sax on tracks 11 and 13)"
+      - "- Darren Johnston, trumpet (tracks 1, 4, 13)"
+      - "- Kevin Sun, tenor sax (tracks 6, 7, 10)"
+      - "- Christian Cail, guitar (tracks 2, 3, 6, 7, 8)"
+      - "- Hayoung Lyou, piano (tracks 1, 4, 5, 11, 14)"
+      - "- Anna Abondolo, bass (tracks 1, 4, 5, 9, 11, 12, 13, 14)"
+      - "- Dmitry Ishenko, bass (tracks 2, 3, 7, 8, 10)"
+      - "- James Paul Nadien, drums (tracks 1, 4, 5, 9, 11, 12, 13, 14)"
+      - "- Colin Hinton, drums (tracks 2, 3, 7, 10)"
+      - ""
+      - "All compositions by Elijah Shiffer except One For Joe (Elmo Hope) and Who’s Blues (Herbie Nichols)"
+      - "Recorded on February 19 (tracks 2, 3, 6, 7, 8, 10) and February 20 (tracks 1, 4, 5, 9, 11, 12, 13, 14), 2023 at Van Gelder Studio, Englewood Cliffs, New Jersey"
+      - "Recorded and mixed by Maureen Sickler"
+      - "Mastered by Sam Torres"
+      - "Cover art by Amy Silberkleit and Elijah Shiffer"
+
+  - slug: ferment-below
+    title: Ferment Below - Jacob Shulman, 2024
+    displayTitle: Ferment Below - Jacob Shulman, 2024
+    largeTitle: true
+    cover: /images/recordings/ferment-below.jpg
+    coverPosition: 49.1% 65.8%
+    listenLine: "[Listen on Bandcamp](https://jacobshulman.bandcamp.com/album/ferment-below-2), [Spotify](https://open.spotify.com/album/1SFM6dpd80C9dCNb5r6TKt?si=ySHS1NCzTFqr1xR01PYo1w), [Apple Music.](https://music.apple.com/us/album/ferment-below/1710227856)"
+    creditsStyle: blockquote
+    credits:
+      - "released February 29, 2024"
+      - ""
+      - "Jacob Shulman ⋅ tenor saxophone and clarinets"
+      - "Hayoung Lyou ⋅ piano"
+      - "Walter Stinson ⋅ bass"
+      - "Kayvon Gordon ⋅ drums"
+      - ""
+      - "Recorded by by Quinn McCarthy and Lee Meadvin ⋅ Produced, edited, mixed, and mastered by Lee Meadvin ⋅ Cover art and design by Knar Hovakimyan ⋅ Liner notes by Jacob Shulman"
+
+  - slug: high-firmament
+    title: High Firmament - Jacob Shulman, 2024
+    displayTitle: High Firmament - Jacob Shulman, 2024
+    largeTitle: true
+    cover: /images/recordings/high-firmament.jpg
+    coverPosition: 50% 50%
+    listenLine: "[Listen on Bandcamp](https://jacobshulman.bandcamp.com/album/high-firmament-2), [Spotify](https://open.spotify.com/album/0NHmnNCqX4ObNHLUpN3i7Z?si=hZ_JjqubQWanVLjlZmvhjw), [Apple Music.](https://music.apple.com/us/album/high-firmament/1710235910)"
+    creditsStyle: blockquote
+    credits:
+      - "released February 29, 2024"
+      - ""
+      - "Jacob Shulman ⋅ tenor saxophone and clarinets"
+      - "Hayoung Lyou ⋅ piano"
+      - "Walter Stinson ⋅ bass"
+      - "Kayvon Gordon ⋅ drums"
+      - ""
+      - 'Jasper Dutz ⋅ additional clarinets on "Hometown Hero"'
+      - ""
+      - "Recorded by by Quinn McCarthy and Lee Meadvin ⋅ Produced, edited, mixed, and mastered by Lee Meadvin ⋅ Cover art and design by Knar Hovakimyan ⋅ Liner notes by Jacob Shulman"
+
+  - slug: unspoken-serenity
+    title: Unspoken Serenity - keunwoo.OOO, 2023
+    displayTitle: Unspoken Serenity - keunwoo.OOO, 2023
+    largeTitle: true
+    cover: /images/recordings/unspoken-serenity.jpg
+    coverPosition: 50% 50%
+    listenLine: "[Listen on Bandcamp](https://keunwooooo.bandcamp.com/album/unspoken-serenity), [Spotify](https://open.spotify.com/album/0fyhuYGO82iPoiQhasoeVK?si=z6BUUEd7TK2JovQvGQEkwQ), [Apple Music](https://music.apple.com/us/album/unspoken-serenity/1719528241?i=1719528243), [Youtube Music](https://music.youtube.com/watch?v=I4zhbcA5h3I&si=TMpa9rQNgSfg2b6i), [Youtube](https://www.youtube.com/watch?v=hgfP1Ia37NQ)."
+    bandcampEmbed:
+      src: https://bandcamp.com/EmbeddedPlayer/album=2996205244/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/
+      height: 120
+      title: Unspoken Serenity by keunwoo.OOO on Bandcamp
+    creditsStyle: plain
+    credits:
+      - "released December 8, 2023"
+      - ""
+      - "Piano performed by Hayoung Lyou"
+      - "Vocal recording by Hwan Shim"
+      - "Mastered by Seung-jae Kim at OU:RE Studio"
+      - "All the others by [keunwoo.OOO](https://keunwoo.ooo)"
+      - ""
+      - "Album cover art by Hyebin"
+
+  - slug: connectedness
+    title: Connectedness - Jacob Shulman, 2021
+    displayTitle: Connectedness - Jacob Shulman, 2021
+    largeTitle: false
+    cover: /images/recordings/connectedness.jpg
+    coverPosition: 50% 50%
+    listenLine: "[Listen on Bandcamp](https://jacobshulman.bandcamp.com/album/connectedness), [Spotify](https://open.spotify.com/album/2k7rD0CZo4B42JlGZ6UJO3?si=uWWJxdPJRN6-RaJAhkKmyg), [Apple Music](https://music.apple.com/us/album/connectedness/1585797912)."
+    creditsStyle: blockquote
+    credits:
+      - "released November 14, 2021"
+      - ""
+      - "Jacob Shulman - saxophone"
+      - "Hayoung Lyou - piano"
+      - "Avery Logan - drums"
+      - "Simón Willson - bass"
+      - ""
+      - "---"
+      - ""
+      - "Recorded by Josh Hahn at Relic Room Studios, NYC"
+      - "Produced by Kevin Sun"
+      - "Mixed and mastered by Lee Meadvin"
+      - "Art and design by Knar Hovakimyan"
+
+  - slug: rising
+    title: Rising - Ji Yun Kim, 2020
+    displayTitle: Rising - Ji Yun Kim, 2020
+    largeTitle: false
+    cover: /images/recordings/rising.png
+    coverPosition: 50% 50%
+    listenLine: "[Listen on Spotify](https://open.spotify.com/album/3v4swAWMjUEfN8TmIc7E6v?si=Ot8m3-hRTz6XVqWOGjORag), [Apple Music.](https://music.apple.com/us/album/rising-feat-andy-mckee-mark-ferber-hayoung-lyou/1517386498)"
+    creditsStyle: blockquote
+    credits:
+      - "released June 19, 2020"
+      - ""
+      - "Ji Yun Kim ⋅ flute"
+      - "Andy McKee ⋅ guitar"
+      - "Adam Rogers ⋅ guitar"
+      - "Hayoung Lyou ⋅ piano"
+      - "Mark Ferber ⋅ drums"
+      - "Alex Spiagin ⋅ trumpet"

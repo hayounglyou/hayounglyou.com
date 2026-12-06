@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPressData, renderInline } from '../lib/content';
+
+const press = getPressData();
+---
+
+<BaseLayout
+  title={press.pageTitle}
+  description={press.metaDescription}
+  headerTheme="dark"
+>
+  {
+    press.items.map((item, idx) => {
+      const theme = item.theme || (idx % 2 === 0 ? 'dark' : 'black');
+      const isFirst = idx === 0;
+      return (
+        <section
+          id={item.id}
+          class:list={[
+            'page-section',
+            `theme-${theme}`,
+            'press-band',
+            { 'press-band--first': isFirst },
+          ]}
+        >
+          <div class="section-inner">
+            <article class="press-article">
+              <div class="press-article__text reveal">
+                {item.blocks.map((block) => {
+                  if (block.type === 'spacer') {
+                    return <div class="press-spacer" aria-hidden="true" />;
+                  }
+                  if (block.type === 'divider') {
+                    return <p class="press-divider">{block.text || '———'}</p>;
+                  }
+                  const html = renderInline(block.text || '');
+                  if (block.type === 'h2') return <h2 set:html={html} />;
+                  if (block.type === 'h3') return <h3 set:html={html} />;
+                  if (block.type === 'h4') return <h4 set:html={html} />;
+                  return <p set:html={html} />;
+                })}
+              </div>
+
+              {item.image && (
+                <div
+                  class:list={[
+                    'press-article__image',
+                    'reveal',
+                    { 'press-article__image--wide': item.image.wide },
+                  ]}
+                >
+                  <img
+                    src={item.image.src}
+                    alt={item.image.alt}
+                    loading={isFirst ? 'eager' : 'lazy'}
+                  />
+                </div>
+              )}
+            </article>
+          </div>
+        </section>
+      );
+    })
+  }
+</BaseLayout>
+
+<style>
+  .press-band {
+    padding-top: clamp(56px, 6vw, 92px);
+    padding-bottom: clamp(56px, 6vw, 92px);
+  }
+
+  .press-band--first {
+    padding-top: calc(var(--header-height) + clamp(40px, 5vw, 72px));
+  }
+
+  .press-article__text {
+    max-width: 1150px;
+    margin: 0 auto;
+  }
+
+  .press-article__text h2 {
+    margin-bottom: 1.25rem;
+  }
+
+  .press-article__text h3 {
+    margin-top: 0.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .press-article__text h4 {
+    margin-bottom: 1rem;
+  }
+
+  .press-article__text p {
+    margin-bottom: 1.15rem;
+    line-height: 1.55;
+  }
+
+  .press-divider {
+    margin: 1.5rem 0;
+    opacity: 0.7;
+  }
+
+  .press-spacer {
+    height: 1.75rem;
+  }
+
+  .press-article__image {
+    max-width: 686px;
+    margin: clamp(32px, 4vw, 56px) auto 0;
+  }
+
+  .press-article__image--wide {
+    max-width: 802px;
+  }
+
+  .press-article__image img {
+    width: 100%;
+    height: auto;
+  }
+</style>
